@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Práctica 3 - Servidor HTTP</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #eef3fb; color: #1d2430; margin: 0; }
+    main { max-width: 760px; margin: 0 auto; padding: 24px 16px; }
+    h1 { color: #1f4e8c; }
+    section { background: #fff; border-radius: 8px; padding: 16px; margin: 16px 0; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+    input, textarea { padding: 6px; margin: 4px 0; width: 100%; box-sizing: border-box; }
+    button { padding: 6px 14px; margin: 4px 4px 0 0; background: #1f4e8c; color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
+    pre { background: #1d2430; color: #d6e2f5; padding: 10px; border-radius: 6px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Práctica 3 · Servidor HTTP</h1>
+  <p>Servidor concurrente con pool de 100 hilos. Atiende GET, POST, PUT y DELETE.</p>
+
+  <section>
+    <h2>GET: recursos con distintos tipos MIME</h2>
+    <ul>
+      <li><a href="/">index.html</a> → text/html</li>
+      <li><a href="/texto.txt">texto.txt</a> → text/plain</li>
+      <li><a href="/datos.json">datos.json</a> → application/json</li>
+      <li><a href="/imagen.jpg">imagen.jpg</a> → image/jpeg</li>
+      <li><a href="/documento.pdf">documento.pdf</a> → application/pdf</li>
+    </ul>
+    <img src="/imagen.jpg" alt="Imagen de prueba" width="240">
+  </section>
+
+  <section>
+    <h2>GET con parámetros</h2>
+    <form action="/formulario" method="get">
+      <input name="nombre" placeholder="Nombre" required>
+      <input name="carrera" placeholder="Carrera">
+      <button>Enviar por GET</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>POST (formulario)</h2>
+    <form action="/formulario" method="post">
+      <input name="nombre" placeholder="Nombre" required>
+      <input name="comentario" placeholder="Comentario">
+      <button>Enviar por POST</button>
+    </form>
+    <p>Se guarda en <a href="/registros.txt">registros.txt</a>.</p>
+  </section>
+
+  <section>
+    <h2>PUT / DELETE</h2>
+    <label>Ruta: <input id="ruta" value="/notas/nota1.txt"></label>
+    <textarea id="contenido" rows="3">Hola desde PUT</textarea>
+    <div>
+      <button id="btnPut">PUT</button>
+      <button id="btnGet">GET</button>
+      <button id="btnDelete">DELETE</button>
+    </div>
+    <pre id="salida">(la respuesta aparecerá aquí)</pre>
+  </section>
+</main>
+<script>
+  // Botones PUT / GET / DELETE
+  const salida = document.getElementById('salida');
+  const ruta = () => document.getElementById('ruta').value;
+
+  async function pedir(metodo, cuerpo) {
+    const r = await fetch(ruta(), {
+      method: metodo,
+      headers: cuerpo ? { 'Content-Type': 'text/plain' } : {},
+      body: cuerpo
+    });
+    salida.textContent = `${metodo} ${ruta()}\n→ ${r.status} ${r.statusText}\n` +
+      `Content-Type: ${r.headers.get('Content-Type')}\n\n${await r.text()}`;
+  }
+
+  document.getElementById('btnPut').onclick = () => pedir('PUT', document.getElementById('contenido').value);
+  document.getElementById('btnGet').onclick = () => pedir('GET');
+  document.getElementById('btnDelete').onclick = () => pedir('DELETE');
+</script>
+</body>
+</html>

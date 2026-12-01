@@ -1,0 +1,7 @@
+{
+  "materia": "Redes II",
+  "practica": 3,
+  "titulo": "Servidor HTTP concurrente",
+  "metodos": ["GET", "POST", "PUT", "DELETE"],
+  "maxClientes": 100
+}

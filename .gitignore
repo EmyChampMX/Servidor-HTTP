@@ -1,0 +1,6 @@
+bin/
+*.class
+www/registros.txt
+www/notas/
+www/subidos/
+www/recurso_*

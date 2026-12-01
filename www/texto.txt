@@ -1,0 +1,2 @@
+Archivo de texto plano servido con Content-Type: text/plain.
+Práctica 3 - Servidor HTTP - Redes II.
